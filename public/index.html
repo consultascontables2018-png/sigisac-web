@@ -476,6 +476,10 @@ span.he-warn{cursor:default;border-color:#fda4af;background:#fff1f2;color:#be123
 
 .m-card.aviso.warn{border-top-color:#f59e0b}.aviso.warn .av-ico{background:radial-gradient(circle at 30% 30%,#fffbeb,#fef3c7);box-shadow:0 0 0 8px rgba(245,158,11,.1),0 10px 24px -10px rgba(245,158,11,.6);color:#d97706}.aviso.warn h3{color:#92400e}
 .m-card.aviso.wide{max-width:640px}
+.inf-doc{width:100%;max-width:820px;margin:0 auto;font-size:13px;line-height:1.55;color:#111;text-align:justify}.inf-doc .inf-t{text-align:center;margin:2px 0;font-size:15px}.inf-doc h4{margin:16px 0 6px;font-size:14px}.inf-doc h5{margin:12px 0 4px;font-size:13px}.inf-doc p{margin:0 0 7px}.inf-doc p.li{padding-left:22px;position:relative}.inf-doc p.li::before{content:"•";position:absolute;left:8px;font-weight:700}
+.inf-doc table{width:100%;border-collapse:collapse;margin:8px 0 12px}.inf-doc th,.inf-doc td{border:1px solid #555;padding:5px 8px;font-size:12px}.inf-tb th{background:#d9e2f3;text-align:center}.inf-tb tr.tot td{font-weight:700;background:#f2f2f2}.inf-meta th{width:22%;text-align:left;background:#f2f4f8;color:#111!important}.inf-doc th{color:#111!important}
+.inf-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;text-align:center}.inf-sign span{display:block;border-top:1px solid #333;margin:0 10px 6px}.inf-sign b,.inf-sign small{display:block;font-size:11.5px}.inf-sign small{font-weight:700}
+
 /* Primer filtro (Inventario físico valorizado): aviso centrado como el del balance */
 .m-card.aviso.filtro{max-width:560px;position:relative}
 .m-card.aviso.filtro.warn{border-top-color:#f59e0b}.m-card.aviso.filtro.bad{border-top-color:#e11d48}
@@ -1385,7 +1389,7 @@ header.top .menu-toggle{background:rgba(255,255,255,.14)!important;border-color:
   <aside class="side" aria-label="Menú principal">
     <div class="side-brand"><svg class="logo" width="54" height="54" viewBox="0 0 64 64" role="img" aria-label="SIGISAC ERP Profesional"><defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".42" stop-color="#E9B949"/><stop offset=".7" stop-color="#C8902A"/><stop offset="1" stop-color="#8A5A0E"/></linearGradient><linearGradient id="nS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25327F"/><stop offset="1" stop-color="#0A1033"/></linearGradient><linearGradient id="sS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset="1" stop-color="#E2AE3C"/></linearGradient></defs><path d="M32 1.5 58.5 16.8v30.4L32 62.5 5.5 47.2V16.8Z" fill="url(#gS)"/><path d="M32 5.6 55 18.9v26.2L32 58.4 9 45.1V18.9Z" fill="url(#nS)"/><path d="M32 8.8 52.2 20.5v23L32 55.2 11.8 43.5v-23Z" fill="none" stroke="url(#gS)" stroke-width=".8" opacity=".75"/><text x="32" y="43" text-anchor="middle" font-family="Cinzel, 'Trajan Pro', Georgia, serif" font-weight="800" font-size="27" fill="url(#sS)">S</text><path d="M21.5 47.5h21" stroke="url(#gS)" stroke-width="1.4" stroke-linecap="round"/><g fill="url(#gS)"><path d="M25.5 16.2 32 12.4l6.5 3.8z"/><rect x="26" y="16.9" width="12" height="1.1" rx=".4"/></g></svg><div class="brand-txt"><b class="brand-name" data-t="SIGISAC">SIGISAC</b><span class="brand-erp"><i></i>ERP PROFESIONAL<i></i></span></div></div>
     <nav id="nav"></nav>
-    <div class="side-foot"><span class="save" id="saveState">Guardado en este navegador</span><span class="dim">Los datos viven en este navegador. Exporte respaldos en Configuración › Data.</span><div class="side-ver" title="SIGISAC ERP Profesional · versión 2.0.0 · actualización del 19/11/2026 (sin Data SIAF Web)"><span class="sv-logo">S</span><b>SIGISAC</b><span class="sv-tag">V2.0.0 · 19/11/2026</span></div></div>
+    <div class="side-foot"><span class="save" id="saveState">Guardado en este navegador</span><span class="dim">Los datos viven en este navegador. Exporte respaldos en Configuración › Data.</span><div class="side-ver" title="SIGISAC ERP Profesional · versión 2.0.0 · actualización del 30/11/2026"><span class="sv-logo">S</span><b>SIGISAC</b><span class="sv-tag">V2.0.0 · 30/11/2026</span></div></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <div class="main">
@@ -3004,6 +3008,15 @@ const REP = (() => {
     return { B, D };
   }
   const segTxt = s => s.map(x => x[0]).join('');
+  /* Vista HTML del informe (respaldo del visor cuando no carga el PDF) */
+  function informeHtml() {
+    const { B } = informeBloques(), S2 = s => s.map(x => x[1] ? `<b>${h(x[0])}</b>` : h(x[0])).join(''), al = a => a === 'r' ? 'right' : a === 'c' ? 'center' : 'left';
+    return `<div class="paper inf-doc">${B.map((b, i) => b.t === 'title' ? `<h3 class="inf-t">${h(b.x)}</h3>` : b.t === 'meta' ? `<table class="inf-meta">${b.rows.map(([k, v]) => `<tr><th>${h(k)}</th><td>${h(v)}</td></tr>`).join('')}</table>`
+      : b.t === 'h' ? `<h4>${h(b.x)}</h4>` : b.t === 'h2' ? `<h5>${h(b.x)}</h5>` : b.t === 'p' ? `<p>${S2(b.s)}</p>` : b.t === 'li' ? `<p class="li">${S2(b.s)}</p>`
+      : b.t === 'table' ? `<table class="inf-tb"><thead><tr>${b.cols.map(c => `<th>${h(c.h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((v, j) => `<td style="text-align:${al(b.cols[j].a)}">${h(v)}</td>`).join('')}</tr>`).join('')}${b.tot ? `<tr class="tot">${b.tot.map((v, j) => `<td style="text-align:${al(b.cols[j].a)}">${h(v)}</td>`).join('')}</tr>` : ''}</tbody></table>`
+      : b.t === 'sign' ? `<div class="inf-sign">${b.items.map(x => `<div><span></span>${x.nombre ? `<b>${h(x.nombre.toUpperCase())}</b>` : ''}<small>${h(x.cargo)}</small></div>`).join('')}</div>` : '').join('')}</div>`;
+  }
+
 
   function informePdf(pdf) {
     const { B } = informeBloques(), K = [0, 0, 0], G = [0.35, 0.37, 0.42], HD = [0.85, 0.89, 0.95], LN = [0.25, 0.25, 0.3], FS = 10;
@@ -3385,7 +3398,7 @@ const REP = (() => {
       cols: CONS_ALTA.map(c => ({ h: consHdr(c[1] ? c[0] + ' · ' + c[1] : c[0]), wx: c[3] })), rows: () => CFG_ALTA.rows(l), xlsx: () => consAreaXlsx(l, CFG_ALTA), pdf: p => consAreaPdf(p, l, CFG_ALTA) }; },
     acta: () => ({ title: 'ACTA DE CONCILIACIÓN', file: 'ACTA_CONCILIACION_PATRIMONIO_CONTABLE', sub: 'Anexo Nº 05', portrait: true, cols: [], rows: () => [], xlsx: acta5Xlsx, pdf: acta5Pdf }),
     actaResumen: () => ({ title: 'ACTA DE CONCILIACIÓN (RESUMEN)', file: 'ACTA_CONCILIACION_RESUMEN', sub: 'Anexo Nº 05', portrait: true, cols: [], rows: () => [], xlsx: actaXlsx, pdf: actaPdf }),
-    informe: () => ({ title: 'INFORME FINAL', file: 'INFORME_FINAL_INVENTARIO', portrait: true, cols: [{ h: 'Concepto', wx: 50 }, { h: 'Valor', x: 'num', wx: 18 }], rows: () => { const k = KPI(), c = CONC(), cr = CRUCE(); return [['Bienes inventariados', k.n], ['Valor de adquisición', k.v], ['Depreciación del ejercicio', k.e], ['Depreciación acumulada', k.a], ['Valor neto', k.neto], ['Faltantes', cr.faltantes.length], ['Sobrantes', cr.sobrantes.length], ...c.rows.filter(r => r.t === 'T').map(r => [`Diferencia cuenta ${r.cod} (contable − inventario)`, r.d]), ...c.dep.map(d => [`Diferencia ${d.cod}`, d.d])]; }, pdf: informePdf, xlsx: informeXlsx, docx: informeDocx }),
+    informe: () => ({ title: 'INFORME FINAL', file: 'INFORME_FINAL_INVENTARIO', portrait: true, cols: [{ h: 'Concepto', wx: 50 }, { h: 'Valor', x: 'num', wx: 18 }], rows: () => { const k = KPI(), c = CONC(), cr = CRUCE(); return [['Bienes inventariados', k.n], ['Valor de adquisición', k.v], ['Depreciación del ejercicio', k.e], ['Depreciación acumulada', k.a], ['Valor neto', k.neto], ['Faltantes', cr.faltantes.length], ['Sobrantes', cr.sobrantes.length], ...c.rows.filter(r => r.t === 'T').map(r => [`Diferencia cuenta ${r.cod} (contable − inventario)`, r.d]), ...c.dep.map(d => [`Diferencia ${d.cod}`, d.d])]; }, pdf: informePdf, xlsx: informeXlsx, docx: informeDocx, html: informeHtml }),
     umbral: () => { const r = REPORTS.observaciones('CTA_UMBRAL'); return { ...r, title: 'REPORTE DE BIENES REGISTRADOS SIN APLICACIÓN DEL UMBRAL', file: 'BIENES_SIN_APLICACION_UMBRAL' }; },
     correccion: () => { const l = S.inv.filter(b => b.ctaCorr && b.cta && b.ctaCorr !== b.cta).sort((a, b) => String(a.cta).localeCompare(String(b.cta)) || String(a.cod).localeCompare(String(b.cod)));
       return { title: 'REPORTE DE BIENES CON CORRECCIÓN DE CUENTAS', file: 'BIENES_CORRECCION_CUENTAS', sub: `PERIODO ${per()} · ${fmtI(l.length)} bienes · ${money(l.reduce((t, b) => t + (+b.valor || 0), 0))}`,
@@ -4108,6 +4121,7 @@ const VIEWER = {
       for (let p = 1; p <= n; p++) { const pg = await doc.getPage(p), vp = pg.getViewport({ scale: 1.6 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; box.appendChild(cv); await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; if ($('#modal').hidden) return; }
       if (doc.numPages > n) box.insertAdjacentHTML('beforeend', `<div class="muted" style="color:var(--fg)">Se muestran ${n} de ${doc.numPages} páginas. Descargue el PDF para verlo completo.</div>`);
     } catch (e) {
+      if (rep && rep.html) { box.innerHTML = rep.html(); return; }
       const r = rep && rep.cols && rep.cols.length ? rep : null;
       if (!r) { box.innerHTML = `<div class="paper"><b>${h(title)}</b><p>La vista previa del PDF no está disponible en este visor. Use “Descargar PDF”.</p></div>`; return; }
       const rows = r.rows().slice(0, 400);
