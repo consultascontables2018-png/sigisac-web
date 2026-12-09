@@ -414,6 +414,17 @@ a.mini{text-decoration:none}
 @media(max-width:1100px){.ficha-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ficha-grid{grid-template-columns:1fr}.ficha-grid .field{grid-column:auto!important}.scan-btns{width:100%}.scan-btns .sb{flex:1 1 0;padding:0 10px;font-size:13px}.ficha-foot{flex-wrap:wrap}.ff-note{order:-1;flex-basis:100%;text-align:left}.ff-reg{flex:1}.fh-cod{font-size:21px}.ficha-head,.ficha-sec,.ficha-foot{padding-left:16px;padding-right:16px}}
 .ficha{scroll-margin-top:84px}
+.fpop{position:fixed;inset:0;z-index:75;overflow:auto;overscroll-behavior:contain;display:grid;justify-items:center;align-items:start;padding:clamp(12px,3vh,34px) 16px;background:rgba(15,23,60,.46);backdrop-filter:blur(4px);animation:fpIn .18s ease}
+.fpop-card{width:min(1180px,100%);outline:0;animation:fpUp .22s cubic-bezier(.2,.8,.2,1)}
+.fpop .ficha{margin-top:0;box-shadow:0 40px 90px -30px rgba(15,23,60,.6),0 0 0 1px rgba(255,255,255,.4)}
+.fpop .ficha-head{position:relative;padding-right:64px}
+.fpop-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid #e2e8f0;color:#475569;cursor:pointer;box-shadow:0 4px 12px -6px rgba(15,23,42,.3);z-index:2}
+.fpop-x:hover{color:#be123c;border-color:#fda4af;background:#fff1f2}.fpop-x .ic{width:18px;height:18px}
+.fpop-card>.dup-alert{margin:0 0 12px}
+body:has(.fpop){overflow:hidden}
+@keyframes fpIn{from{opacity:0}}@keyframes fpUp{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@media(max-width:640px){.fpop{padding:0}.fpop-card{width:100%}.fpop .ficha{border-radius:0;min-height:100dvh}}
+
 .scan-in{min-width:0}
 @media(max-width:640px){.scan-in{flex-basis:100%;min-height:52px;padding:0 12px}.scan-in input{font-size:15px}.scan-in kbd{display:none}}
 @media(max-width:640px){
@@ -1389,7 +1400,7 @@ header.top .menu-toggle{background:rgba(255,255,255,.14)!important;border-color:
   <aside class="side" aria-label="Menú principal">
     <div class="side-brand"><svg class="logo" width="54" height="54" viewBox="0 0 64 64" role="img" aria-label="SIGISAC ERP Profesional"><defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".42" stop-color="#E9B949"/><stop offset=".7" stop-color="#C8902A"/><stop offset="1" stop-color="#8A5A0E"/></linearGradient><linearGradient id="nS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25327F"/><stop offset="1" stop-color="#0A1033"/></linearGradient><linearGradient id="sS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset="1" stop-color="#E2AE3C"/></linearGradient></defs><path d="M32 1.5 58.5 16.8v30.4L32 62.5 5.5 47.2V16.8Z" fill="url(#gS)"/><path d="M32 5.6 55 18.9v26.2L32 58.4 9 45.1V18.9Z" fill="url(#nS)"/><path d="M32 8.8 52.2 20.5v23L32 55.2 11.8 43.5v-23Z" fill="none" stroke="url(#gS)" stroke-width=".8" opacity=".75"/><text x="32" y="43" text-anchor="middle" font-family="Cinzel, 'Trajan Pro', Georgia, serif" font-weight="800" font-size="27" fill="url(#sS)">S</text><path d="M21.5 47.5h21" stroke="url(#gS)" stroke-width="1.4" stroke-linecap="round"/><g fill="url(#gS)"><path d="M25.5 16.2 32 12.4l6.5 3.8z"/><rect x="26" y="16.9" width="12" height="1.1" rx=".4"/></g></svg><div class="brand-txt"><b class="brand-name" data-t="SIGISAC">SIGISAC</b><span class="brand-erp"><i></i>ERP PROFESIONAL<i></i></span></div></div>
     <nav id="nav"></nav>
-    <div class="side-foot"><span class="save" id="saveState">Guardado en este navegador</span><span class="dim">Los datos viven en este navegador. Exporte respaldos en Configuración › Data.</span><div class="side-ver" title="SIGISAC ERP Profesional · versión 2.0.0 · actualización del 05/12/2026"><span class="sv-logo">S</span><b>SIGISAC</b><span class="sv-tag">V2.0.0 · 05/12/2026</span></div></div>
+    <div class="side-foot"><span class="save" id="saveState">Guardado en este navegador</span><span class="dim">Los datos viven en este navegador. Exporte respaldos en Configuración › Data.</span><div class="side-ver" title="SIGISAC ERP Profesional · versión 2.0.0 · actualización del 08/12/2026"><span class="sv-logo">S</span><b>SIGISAC</b><span class="sv-tag">V2.0.0 · 08/12/2026</span></div></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <div class="main">
@@ -4835,7 +4846,7 @@ VIEWS.planificacion = { render(el) {
 function dupAlert(msg, x, keepForm) {
   const det = `${h(x.den || '')} · ${h(x.dep || 'Sin dependencia')}${x.ubi ? ' · ' + h(x.ubi) : ''}${x.verif ? ' · registrado el ' + fmtD(x.verif) : ''}${x.verifU ? ' por ' + h(x.verifU) : ''}`;
   const box = `<div class="dup-alert" role="alert">${ic('circle-x')}<div><b>${h(msg).toUpperCase()}</b><span>Código patrimonial ${h(x.cod)}${x.codInv ? ' · Código de inventario ' + h(x.codInv) : ''}</span><span>${det}</span></div></div>`;
-  const res = $('#cp-res'); if (res) { if (keepForm) res.insertAdjacentHTML('afterbegin', box); else { VIEWS.campo.cur = null; res.innerHTML = box; } }
+  const res = $('#cp-res'); if (res) { if (keepForm) ($('#cp-res .fpop-card') || res).insertAdjacentHTML('afterbegin', box); else { VIEWS.campo.cur = null; res.innerHTML = box; } }
   toast(msg, 'bad', 6000); const q = $('#cp-q'); if (q) { q.select(); q.focus(); }
 }
 /* Dispositivo de captura para Campo: cámara del celular, lector (escáner) de código de barras o digitación en la barra */
@@ -5031,7 +5042,8 @@ function lectorUlt() { const el = $('#lcUlt'), u = LECTOR.ult; if (!el || !u) re
     ${!u.pend && u.estado !== 'error' && u.estado !== 'reg' ? `<button class="btn-glow full" id="lcReg" type="button" ${u.regPend ? 'disabled' : ''}>${ic('check')}${u.regPend ? 'Registrando…' : 'Registrar en inventario'}</button><span class="lc-meta">También puede completar o corregir la ficha en la PC.</span>` : ''}`; }
 function vincBoot() { const c = new URLSearchParams(location.search).get('vincular') || (location.hash.match(/vincular=(\d{6})/) || [])[1]; if (c) return lectorOpen(c);
   LOBBY.fn = lectorAuto; lobby().then(lectorAuto); }
-document.addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b) { e.preventDefault(); modoSet(b.dataset.modo); } });
+/* Manual, Captura móvil-QR y Escáner: si ya hay un código digitado, además de elegir el dispositivo se abre la ficha del bien en su ventana */
+document.addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b) { e.preventDefault(); const q = String($('#cp-q')?.value || '').trim(); if (q && b.dataset.modo === 'movil') { S.cfg.campoModo = 'movil'; modoSet('movil'); closeModal(); } else modoSet(b.dataset.modo); if (q && VIEWS.campo?.buscar && CUR === 'campo') VIEWS.campo.buscar(q); } });
 /* El código patrimonial se busca solo al pulsar Buscar (o Enter, que es lo que envía el lector de código de barras); ya no se busca solo al completar 12 dígitos */
 /* Avance de campo: registrados = SIGA MP (o inventario importado si no hay SIGA MP); ubicado = registrado verificado en campo */
 /* Datos del usuario para el Anexo 07 (DNI, sede, tipo de verificación, teletrabajo): se guardan por usuario y entidad */
@@ -5068,7 +5080,7 @@ function cbOpen(inp, todo) {
   if (!aperturado()) { if (!CB.avisado) { CB.avisado = 1; toast('Aperture el inventario en Crear inventario anual › Periodo de inventario para ver todas las áreas.', 'info', 5000); } return; }
   if (CB.el !== inp) { cbClose(); CB.el = inp; CB.k = inp.dataset.combo; CB.ini = inp.value;
     // deja espacio para desplegar la lista completa: sube la página hasta que el campo quede arriba
-    const r0 = inp.getBoundingClientRect(); if (innerHeight - r0.bottom < 420 && r0.top > 120) { const sc = inp.closest('.main, main, .content') || document.scrollingElement; const d = r0.top - 110; (sc.scrollBy ? sc : window).scrollBy({ top: d, behavior: 'instant' }); } }
+    const r0 = inp.getBoundingClientRect(); if (innerHeight - r0.bottom < 420 && r0.top > 120) { const sc = inp.closest('.fpop, .main, main, .content') || document.scrollingElement; const d = r0.top - 110; (sc.scrollBy ? sc : window).scrollBy({ top: d, behavior: 'instant' }); } }
   const A = AREAS(), all = A[CB.k] || [], q = cbNorm(inp.value), dep = cbNorm(val('cf-dep')), afin = CB.k !== 'dep' ? A.rel[CB.k].get(val('cf-dep').replace(/\s+/g, ' ').trim().toUpperCase()) : null;
   let list = todo || inp.value === CB.ini ? all : all.filter(o => cbNorm(o.v).includes(q));
   // se despliegan todas en orden alfabético; las de la dependencia elegida solo se marcan con un punto
@@ -5089,7 +5101,7 @@ document.addEventListener('mousedown', e => { const o = e.target.closest('.cb-o'
 document.addEventListener('keydown', e => { if (!CB.el || e.target !== CB.el || !$('#cbPanel')) return; const n = CB.items.length;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!n) return; CB.i = (CB.i + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; $$('#cbPanel .cb-o').forEach((x, i) => { x.classList.toggle('on', i === CB.i); x.setAttribute('aria-selected', i === CB.i); }); $('#cbPanel .cb-o.on')?.scrollIntoView({ block: 'nearest' }); }
   else if (e.key === 'Enter' && n && CB.i >= 0) { e.preventDefault(); cbPick(CB.i); } else if (e.key === 'Escape' || e.key === 'Tab') cbClose(); });
-window.addEventListener('scroll', () => CB.el && $('#cbPanel') && cbOpen(CB.el), true); window.addEventListener('resize', cbClose);
+window.addEventListener('scroll', () => CB.el && $('#cbPanel') && cbOpen(CB.el), true); window.addEventListener('resize', cbClose); window.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('#cp-res .fpop') || $('#cbPanel') || !$('#modal').hidden) return; e.preventDefault(); VIEWS.campo.act.limpiar(); }, true); document.addEventListener('mousedown', e => { if (e.target.classList?.contains('fpop')) VIEWS.campo.act.limpiar(); });
 const CAMPO_REQ = [['den', 'Denominación'], ['marca', 'Marca'], ['modelo', 'Modelo'], ['tipo', 'Tipo'], ['color', 'Color'], ['serie', 'Serie'], ['dim', 'Dimensiones'], ['dep', 'Dependencia'], ['ubi', 'Ubicación física'], ['resp', 'Usuario final / responsable'], ['codInv', 'Código de inventario']];
 /* Cuenta contable automática para bienes registrados sin cuenta (catálogo grupo-clase + umbral UIT por fecha y valor) */
 function ctaAuto(b) { if (b.cta || !b.fecha || !(+b.valor > 0) || !ENG.validCode(b.cod)) return false; const e = ENG.cuentaEsperada({ ...b, cta: '' }, ENG.ctx(S)); if (e?.cta) { b.cta = e.cta; b.ctaAuto = true; return true; } return false; }
@@ -5168,14 +5180,15 @@ VIEWS.campo = { cur: null, render(el) {
   
   const CB = { dep: 1, ubi: 1, resp: 1 }, F = (k, l, w = '') => `<div class="field${CB[k] ? ' cb-field' : ''}" ${w}><label for="cf-${k}">${l} <span class="req">*</span></label><div class="input"><input id="cf-${k}" value="${h(b[k] ?? '')}" required ${CB[k] ? `data-combo="${k}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"` : ''} oninput="this.closest('.field').classList.remove('req-err')">${CB[k] ? `<button type="button" class="cb-btn" tabindex="-1" data-cbopen="${k}" aria-label="Ver lista">${ic('chevron-down')}</button>` : ''}</div></div>`;
   const W2 = 'style="grid-column:span 2"', nuevo = src.startsWith('NUEVO') || src.startsWith('SOBRANTE');
-  $('#cp-res').innerHTML = `<div class="ficha">
-    <div class="ficha-head"><div class="fh-main"><span class="fh-lbl">Ficha del bien</span><span class="fh-cod mono">${h(b.cod)}</span><div class="fh-tags"><span class="badge" style="--k:var(${nuevo ? '--warn' : '--c-cfg'})">Fuente: ${h(src)}</span>${famOk ? `<span class="fh-fam">${ic('tag')}${h(S.cls[b.cod.slice(0, 4)]?.[1] || '')} · ${h(S.fam[b.cod.slice(0, 8)])}</span>` : ''}</div></div>${valid ? `<div class="fh-bar">${barcodeSVG(b.cod)}</div>` : ''}</div>
+  $('#cp-res').innerHTML = `<div class="fpop" role="dialog" aria-modal="true" aria-label="Ficha del bien ${h(b.cod)}"><div class="fpop-card"><div class="ficha">
+    <div class="ficha-head"><button type="button" class="fpop-x" data-a="limpiar" title="Cerrar (Esc)" aria-label="Cerrar la ficha">${ic('x')}</button><div class="fh-main"><span class="fh-lbl">Ficha del bien</span><span class="fh-cod mono">${h(b.cod)}</span><div class="fh-tags"><span class="badge" style="--k:var(${nuevo ? '--warn' : '--c-cfg'})">Fuente: ${h(src)}</span>${famOk ? `<span class="fh-fam">${ic('tag')}${h(S.cls[b.cod.slice(0, 4)]?.[1] || '')} · ${h(S.fam[b.cod.slice(0, 8)])}</span>` : ''}</div></div>${valid ? `<div class="fh-bar">${barcodeSVG(b.cod)}</div>` : ''}</div>
     ${alerts.length ? `<div class="ficha-alerts">${alerts.map(([k, i, t]) => `<div class="alert" style="--k:var(${k})">${ic(i)}<div>${t}</div></div>`).join('')}</div>` : ''}
     <section class="ficha-sec"><h4>${ic('package-search')}Características del bien</h4><div class="ficha-grid">${F('den', 'Denominación', W2)}${F('marca', 'Marca')}${F('modelo', 'Modelo')}${F('tipo', 'Tipo')}${F('color', 'Color')}${F('serie', 'Serie')}${F('dim', 'Dimensiones')}</div></section>
     <section class="ficha-sec"><h4>${ic('map-pin')}Ubicación y asignación</h4><div class="ficha-grid">${F('dep', 'Dependencia', W2)}${F('ubi', 'Ubicación física', W2)}${F('resp', 'Usuario final / responsable', W2)}${F('codInv', 'Código de inventario')}</div></section>
     <section class="ficha-sec"><h4>${ic('shield-check')}Condición de uso y estado de conservación</h4><div class="sit-est"><div class="se-col"><div class="lbl">Condición de uso</div><div class="chips">${['USO', 'DESUSO'].map(x => `<button class="state" style="--s:var(--c-cfg)" aria-pressed="${sitAuto(b.estado) === x}" data-sit="${x}">${x}</button>`).join('')}</div></div><div class="se-col"><div class="lbl">Estado de conservación</div><div class="chips">${ENG.ESTADOS.map(e => `<button class="state" style="--s:var(${estadoCol[e]})" aria-pressed="${b.estado === e}" data-est="${e}">${ic({ BUENO: 'circle-check', REGULAR: 'circle-alert', MALO: 'circle-x', CHATARRA: 'trash-2', RAEE: 'recycle' }[e])}${e}</button>`).join('')}</div></div></div></section>
-    <div class="ficha-foot"><button class="sb sb-ghost" data-a="limpiar">${ic('x')}Limpiar</button><span class="ff-note"><span class="req">*</span> Todos los campos son obligatorios</span><button class="btn-glow ff-reg" data-a="registrar">${ic('check')}Registrar en inventario</button></div></div>`;
-  setTimeout(() => $('#cp-res .ficha')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    <div class="ficha-foot"><button class="sb sb-ghost" data-a="limpiar">${ic('x')}Limpiar</button><span class="ff-note"><span class="req">*</span> Todos los campos son obligatorios</span><button class="btn-glow ff-reg" data-a="registrar">${ic('check')}Registrar en inventario</button></div></div></div></div>`;
+  /* la ficha se abre en una ventana individual (Buscar, Manual, Captura móvil-QR y Escáner) */
+  setTimeout(() => { const f = $('#cp-res .fpop'); if (!f) return; f.scrollTop = 0; const i = f.querySelector('.req-err input') || $('#cf-den'); if (i && !i.value) i.focus(); else f.querySelector('.fpop-card')?.focus?.(); }, 30);
 }, act: {
   recEdit(b) { const c = b.dataset.c; $('#cp-q').value = c; VIEWS.campo.buscar(c); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Registro abierto en la ficha: corrija los datos y pulse Registrar en inventario', 'info', 4500); },
   recDel(b) { const c = b.dataset.c, x = S.inv.find(z => String(z.cod) === c); if (!x) return toast('El registro ya no existe', 'warn');
